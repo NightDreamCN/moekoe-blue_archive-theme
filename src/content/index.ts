@@ -14,11 +14,13 @@ const init = async () => {
 			styles.destroy();
 			styles.init(config);
 			app.classList.toggle('--ba-auto-hide-player', config.appearance.autoHidePlayer);
+			app.classList.toggle('--ba-player-in-full-lyrics', config.appearance.playerInFullLyrics);
 		}
 	});
 
 	const config = await configHelper.get();
 	if(config.appearance.autoHidePlayer) app.classList.add('--ba-auto-hide-player');
+	app.classList.toggle('--ba-player-in-full-lyrics', config.appearance.playerInFullLyrics);
 	styles.init(config);
 }
 

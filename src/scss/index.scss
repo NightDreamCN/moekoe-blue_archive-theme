@@ -181,4 +181,35 @@ body {
 		}
 
 	}
+
+	&.--ba-player-in-full-lyrics {
+		>.player-container {
+			z-index: 101;
+		}
+
+		>.lyrics-bg>.lyrics-screen {
+			>.left-section {
+				>.progress-bar-container {
+					gap: 6px;
+					justify-content: center;
+
+					>.progress-bar {
+						display: none;
+					}
+					>.duration {
+						color: #888;
+						&::before {
+							content: '(';
+						}
+						&::after {
+							content: ')';
+						}
+					}
+				}
+				>.player-controls {
+					display: none;
+				}
+			}
+		}
+	}
 }

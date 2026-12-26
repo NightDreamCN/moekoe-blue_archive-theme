@@ -13,6 +13,13 @@ const appearanceItems = [
 		type: 'checkbox',
 		model: 'customFonts'
 	},
+	{
+		id: 'player-in-full-lyrics',
+		label: '全屏歌词界面播放器栏（实验性）',
+		description: '在全屏歌词界面使用完整的播放栏',
+		type: 'checkbox',
+		model: 'playerInFullLyrics'
+	}
 ];
 
 const clickEffectItems = [

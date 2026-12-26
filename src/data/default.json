@@ -15,7 +15,8 @@
         "maxDpr": 1
       }
     },
-    "autoHidePlayer": true
+    "autoHidePlayer": true,
+    "playerInFullLyrics": false
   },
   "plugins": {}
 }

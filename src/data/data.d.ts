@@ -15,6 +15,8 @@ type BAConfig = {
 		};
 		/** @default true */
 		autoHidePlayer: boolean;
+		/** @default false */
+		playerInFullLyrics: boolean;
 	}
 	plugins: {
 		[key: string]: {
