@@ -1,8 +1,9 @@
 import configHelper from '@shared/config-helper';
-import { init as initStyles } from './styles';
+import styles from './styles';
+import constants from './constants';
 
 const init = async () => {
-	if(location.hash === '#/lyrics') return; // ignore lyrics window
+	if(constants.ignoredWindows.some(w => location.href.includes(w))) return;
 	document.documentElement.dataset.theme = 'ba'; // theme sign
 	const app = document.querySelector('#app:not([data-v-app])')!;
 
@@ -10,14 +11,15 @@ const init = async () => {
 		if(area === 'local' && changes['ba-theme-config']) {
 			const config = changes['ba-theme-config'].newValue as BAConfig;
 			console.log('[ba-theme] ba-theme-config changed, reload styles');
-			initStyles(config);
+			styles.destroy();
+			styles.init(config);
 			app.classList.toggle('--ba-auto-hide-player', config.appearance.autoHidePlayer);
 		}
 	});
 
 	const config = await configHelper.get();
 	if(config.appearance.autoHidePlayer) app.classList.add('--ba-auto-hide-player');
-	initStyles(config);
+	styles.init(config);
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

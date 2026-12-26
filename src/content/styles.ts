@@ -1,9 +1,11 @@
 import clickEffect from '../shared/click-effect';
+import constants from './constants';
 
 const basePath = chrome.runtime.getURL('');
 
-const injectCSS = (path: string, id: string) => {
-	document.getElementById(id)?.remove();
+const destroyStyleSheet = (id: string) => document.getElementById(id)?.remove();
+const injectStyleSheet = (path: string, id: string) => {
+	destroyStyleSheet(id);
 	const link = document.createElement('link');
 	link.rel = 'stylesheet';
 	link.id = id;
@@ -11,8 +13,9 @@ const injectCSS = (path: string, id: string) => {
 	document.head.appendChild(link);
 }
 
+const destoryStyle = (id: string) => document.getElementById(id)?.remove();
 const injectStyle = (content: string, id: string) => {
-	document.getElementById(id)?.remove();
+	destoryStyle(id);
 	const style = document.createElement('style');
 	style.id = id;
 	style.innerText = content;
@@ -38,11 +41,20 @@ const generateStyle = (cfg: BAConfig) => {
 	return base;
 }
 
-export const init = (cfg: BAConfig) => {
-	injectCSS(`${basePath}css/index.css`, '--ba-main-stylesheet');
-	injectStyle(generateStyle(cfg), '--ba-override-style');
-	if(cfg.appearance.customFonts) injectCSS(`${basePath}assets/fonts/index.css`, '--ba-fonts');
-	else document.getElementById('--ba-fonts')?.remove();
+const init = (cfg: BAConfig) => {
+	injectStyleSheet(`${basePath}css/index.css`, constants.mainStyleSheetId);
+	injectStyle(generateStyle(cfg), constants.overrideStyleId);
+	if(cfg.appearance.customFonts) injectStyleSheet(`${basePath}assets/fonts/index.css`, constants.fontStyleSheetId);
 	if(cfg.appearance.clickEffect.enable) clickEffect.init(cfg.appearance.clickEffect.config);
-	else clickEffect.destroy();
+}
+
+const destroy = () => {
+	destroyStyleSheet(constants.mainStyleSheetId);
+	destroyStyleSheet(constants.fontStyleSheetId);
+	destoryStyle(constants.overrideStyleId);
+	clickEffect.destroy();
+}
+
+export default {
+	init, destroy
 }
